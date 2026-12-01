@@ -81,6 +81,14 @@ function setActiveDock(sectionId) {
 // Use one fixed viewport reference for every section, rather than comparing
 // individual IntersectionObserver entry batches (which can arrive out of order).
 function updateActiveDock() {
+  const scroller = document.scrollingElement || document.documentElement;
+  const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+  // A short final section may never reach the activation line.
+  if (maxScroll > 0 && maxScroll - scroller.scrollTop <= 24 && sections.length) {
+    setActiveDock(sections[sections.length - 1].id);
+    return;
+  }
+
   const activationY = window.innerHeight * 0.42;
   let activeSection = sections[0];
 
