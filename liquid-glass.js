@@ -10,6 +10,9 @@
       matchMedia("(forced-colors: active)").matches ||
       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // The cloned optical scene can misalign when mobile viewport geometry changes.
+  // Use the native backdrop on compact layouts and touch-first devices instead.
+  const compact = matchMedia("(max-width: 980px), (pointer: coarse)");
   const nativeTimeline = typeof CSS !== "undefined" &&
     CSS.supports("animation-timeline: scroll(root block)");
 
@@ -114,6 +117,10 @@
   let lastWidth = 0;
   let lastHeight = 0;
   function layout() {
+    if (compact.matches) {
+      lens.classList.remove("is-refracting");
+      return;
+    }
     const r = dock.getBoundingClientRect();
     const width = Math.max(1, Math.round(r.width));
     const height = Math.max(1, Math.round(r.height));
@@ -142,27 +149,27 @@
         image.setAttributeNS("http://www.w3.org/1999/xlink", "href", url);
       }
     }
+    // Sync fallback geometry immediately on resize, not only on scroll.
+    if (!nativeTimeline) syncFallback();
+    lens.classList.toggle("is-refracting", image.hasAttribute("href"));
+  }
+
+  function syncFallback() {
+    const x = parseFloat(scene.style.getPropertyValue("--lens-left")) || 0;
+    const y = parseFloat(scene.style.getPropertyValue("--lens-top")) || 0;
+    scene.style.transform = `translate3d(${-x}px, ${-y - window.scrollY}px, 0)`;
   }
 
   // Activate the optical layer only after the texture and geometry are ready.
   lens.appendChild(surface);
   layout();
-  // If canvas/SVG image creation fails, retain the standard CSS glass fallback.
-  if (image.hasAttribute("href")) lens.classList.add("is-refracting");
   if (!nativeTimeline) {
-    // Preserve the correct backdrop even when the page opens at #research.
-    const syncFallback = () => {
-      const x = parseFloat(scene.style.getPropertyValue("--lens-left")) || 0;
-      const y = parseFloat(scene.style.getPropertyValue("--lens-top")) || 0;
-      scene.style.transform = `translate3d(${-x}px, ${-y - window.scrollY}px, 0)`;
-    };
-    syncFallback();
     let pending = false;
     window.addEventListener("scroll", () => {
-      if (pending) return;
+      if (compact.matches || pending) return;
       pending = true;
       requestAnimationFrame(() => {
-        scene.style.transform = `translate3d(${-parseFloat(scene.style.getPropertyValue("--lens-left"))}px, ${-parseFloat(scene.style.getPropertyValue("--lens-top")) - window.scrollY}px, 0)`;
+        syncFallback();
         pending = false;
       });
     }, { passive: true });
@@ -176,6 +183,7 @@
       layout();
     });
   }
+  compact.addEventListener("change", scheduleLayout);
   window.addEventListener("resize", scheduleLayout, { passive: true });
   window.addEventListener("load", scheduleLayout, { once: true });
   if (window.visualViewport) {
