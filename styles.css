@@ -514,6 +514,12 @@ html[data-theme="dark"] .hero-dark {
     box-shadow .26s ease;
 }
 
+/* Keep selected work in one section, with a compact gap between entries. */
+#publications .publication-card + .publication-card {
+  margin-top: 18px;
+  scroll-margin-top: 28px;
+}
+
 .publication-card:hover {
   transform: translateY(-4px);
 }
