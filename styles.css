@@ -389,7 +389,8 @@ html[data-theme="dark"] .hero-dark {
   transition: opacity .28s ease;
 }
 
-.interactive-card:hover::before {
+.interactive-card:hover::before,
+.dock-glass-scene .interactive-card.is-mirror-hovered::before {
   opacity: 1;
 }
 
@@ -504,7 +505,8 @@ html[data-theme="dark"] .hero-dark {
   font-weight: 650;
 }
 
-.research-card:hover {
+.research-card:hover,
+.dock-glass-scene .research-card.is-mirror-hovered {
   transform: translateY(-5px);
   box-shadow: 0 24px 60px rgba(31,45,73,.13);
 }
@@ -547,7 +549,8 @@ html[data-theme="dark"] .hero-dark {
   scroll-margin-top: 28px;
 }
 
-.publication-card:hover {
+.publication-card:hover,
+.dock-glass-scene .publication-card.is-mirror-hovered {
   transform: translateY(-4px);
 }
 
@@ -573,7 +576,8 @@ html[data-theme="dark"] .hero-dark {
     color .42s ease;
 }
 
-.action-pill:hover {
+.action-pill:hover,
+.dock-glass-scene .action-pill.is-mirror-hovered {
   transform: translateY(-2px);
 }
 
@@ -599,7 +603,8 @@ html[data-theme="dark"] .hero-dark {
     box-shadow .26s ease;
 }
 
-.project-card:hover {
+.project-card:hover,
+.dock-glass-scene .project-card.is-mirror-hovered {
   transform: translateY(-5px);
 }
 
@@ -624,7 +629,8 @@ html[data-theme="dark"] .hero-dark {
   transition: transform .24s ease;
 }
 
-.project-card:hover .project-arrow {
+.project-card:hover .project-arrow,
+.dock-glass-scene .project-card.is-mirror-hovered .project-arrow {
   transform: translate(3px,-3px);
 }
 
