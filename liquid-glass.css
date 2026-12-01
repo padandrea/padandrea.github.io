@@ -16,8 +16,8 @@ html[data-theme="dark"] .floating-dock {
   border-radius: inherit;
   pointer-events: none;
   background: rgba(219,233,255,.11);
-  -webkit-backdrop-filter: blur(10px) saturate(155%);
-  backdrop-filter: blur(10px) saturate(155%);
+  -webkit-backdrop-filter: blur(4px) saturate(155%);
+  backdrop-filter: blur(4px) saturate(155%);
 }
 
 .dock-glass-lens.is-refracting {
