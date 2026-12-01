@@ -16,8 +16,8 @@ html[data-theme="dark"] .floating-dock {
   border-radius: inherit;
   pointer-events: none;
   background: rgba(219,233,255,.11);
-  -webkit-backdrop-filter: blur(3px) saturate(155%);
-  backdrop-filter: blur(3px) saturate(155%);
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  backdrop-filter: blur(10px) saturate(155%);
 }
 
 .dock-glass-lens.is-refracting {
@@ -30,6 +30,7 @@ html[data-theme="dark"] .floating-dock {
 /* The mirrored page is clipped to the exact navigation shape and refracted
    with an SVG displacement map: text really bends near the rounded edges. */
 .dock-glass-refracted {
+  display: none;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -37,6 +38,10 @@ html[data-theme="dark"] .floating-dock {
   pointer-events: none;
   filter: url("#dock-true-refraction");
   -webkit-filter: url("#dock-true-refraction");
+}
+
+.dock-glass-lens.is-refracting > .dock-glass-refracted {
+  display: block;
 }
 
 .dock-glass-scene {
