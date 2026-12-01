@@ -34,6 +34,38 @@
     node.setAttribute("tabindex", "-1");
   });
   mirror.inert = true;
+
+  // The optical scene is inert, so it cannot acquire :hover itself.
+  // Replay hover states on corresponding copies using the same CSS transitions.
+  const hoverTargets = ".interactive-card, .action-pill";
+  const originalTargets = [...page.querySelectorAll(hoverTargets)];
+  const mirroredTargets = [...mirror.querySelectorAll(hoverTargets)];
+  originalTargets.forEach((original, index) => {
+    const copy = mirroredTargets[index];
+    if (!copy) return;
+    function syncHover() {
+      copy.classList.toggle("is-mirror-hovered", original.matches(":hover"));
+    }
+    function syncSpotlight() {
+      if (!original.classList.contains("interactive-card")) return;
+      for (const property of ["--mx", "--my"]) {
+        const value = original.style.getPropertyValue(property);
+        if (value) copy.style.setProperty(property, value);
+      }
+    }
+    original.addEventListener("pointerenter", syncHover);
+    original.addEventListener("pointerleave", syncHover);
+    original.addEventListener("pointercancel", () => {
+      copy.classList.remove("is-mirror-hovered");
+    });
+    original.addEventListener("pointermove", () => {
+      syncHover();
+      syncSpotlight();
+    }, { passive: true });
+    syncHover();
+    syncSpotlight();
+  });
+
   scene.appendChild(mirror);
   surface.appendChild(scene);
 
